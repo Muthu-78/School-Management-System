@@ -1,0 +1,174 @@
+{% extends 'school/tbase.html' %}
+{% load static %}
+{% block body %}
+
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title">Add Expense</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'expenses_list' %}">Expenses</a></li>
+                        <li class="breadcrumb-item active">Add Expense</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Display Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Form Card -->
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form method="POST" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-12">
+                                    <h5 class="form-title"><span>Expense Information</span></h5>
+                                </div>
+
+                                <!-- Item Name -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Item Name</label>
+                                        <input type="text" name="item_name" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <!-- Quantity -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Quantity</label>
+                                        <input type="number" name="item_quantity" class="form-control" min="1" required>
+                                    </div>
+                                </div>
+
+                                <!-- Amount -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Amount</label>
+                                        <input type="number" name="amount" class="form-control" step="0.01" required>
+                                    </div>
+                                </div>
+
+                                <!-- Purchase Source -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Purchase Source</label>
+                                        <input type="text" name="purchase_source" class="form-control">
+                                    </div>
+                                </div>
+
+                                <!-- Purchase Date -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Purchase Date</label>
+                                        <input type="date" name="purchase_date" class="form-control">
+                                    </div>
+                                </div>
+
+                                <!-- Purchased By -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Purchased By</label>
+                                        <select name="purchased_by" class="form-control">
+                                            <option value="">Select Teacher</option>
+                                            {% for teacher in teachers %}
+                                                <option value="{{ teacher.id }}">{{ teacher.get_full_name }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Payment Mode -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Payment Mode</label>
+                                        <select name="payment_mode" class="form-control">
+                                            <option value="">Select Payment Mode</option>
+                                            {% for key, value in payment_modes %}
+                                                <option value="{{ key }}">{{ value }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Bill Number -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Bill Number</label>
+                                        <input type="text" name="bill_number" class="form-control">
+                                    </div>
+                                </div>
+
+                                <!-- Category -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Category</label>
+                                        <select name="category" class="form-control">
+                                            <option value="">Select Category</option>
+                                            {% for key, value in categories %}
+                                                <option value="{{ key }}">{{ value }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Approved By -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Approved By</label>
+                                        <select name="approved_by" class="form-control">
+                                            <option value="">Select Approved By</option>
+                                            {% for key, value in approved_by_options %}
+                                                <option value="{{ key }}">{{ value }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Remarks -->
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label>Remarks</label>
+                                        <textarea name="remarks" class="form-control" rows="3"></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Attachments -->
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label>Attachments</label>
+                                        <input type="file" name="attachments" class="form-control-file">
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="col-12 mt-3">
+                                   <button type="submit" class="btn btn-primary">Add Fee</button>
+                        </form>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

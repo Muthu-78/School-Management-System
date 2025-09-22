@@ -1,0 +1,121 @@
+{% extends 'school/tbase.html' %}
+{% load static %}
+{% block body %}
+
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title">Edit Sports</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'sports' %}">Sports</a></li>
+                        <li class="breadcrumb-item active">Edit Sports</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-body">
+                        <!-- Form starts -->
+                        <form method="POST" action="{% url 'edit_sport' sport.id_code %}">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-12">
+                                    <h5 class="form-title"><span>Sports Information</span></h5>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Sports ID</label>
+                                        <input type="text" class="form-control" name="id_code" value="{{ sport.id_code }}" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Sports Name</label>
+                                        <input type="text" class="form-control" name="sport_name" value="{{ sport.sport_name }}">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Coach Name</label>
+                                        <input type="text" class="form-control" name="coach" value="{{ sport.coach }}">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Venue</label>
+                                        <input type="text" class="form-control" name="venue" value="{{ sport.venue }}">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Gender Category</label>
+                                        <input type="text" class="form-control" name="gender_category" value="{{ sport.gender_category }}">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Season</label>
+                                        <input type="text" class="form-control" name="season" value="{{ sport.season }}">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Sponsor</label>
+                                        <input type="text" class="form-control" name="sponsor" value="{{ sport.sponsor }}">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Coach Email</label>
+                                        <input type="email" class="form-control" name="coach_email" value="{{ sport.coach_email }}">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Coach Contact</label>
+                                        <input type="text" class="form-control" name="coach_contact" value="{{ sport.coach_contact }}">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Status</label>
+                                        <select class="form-control" name="status">
+                                            <option value="Active" {% if sport.status == "Active" %}selected{% endif %}>Active</option>
+                                            <option value="Inactive" {% if sport.status == "Inactive" %}selected{% endif %}>Inactive</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary">Submit</button>
+                                </div>
+                            </div>
+                        </form>
+                        <!-- Form ends -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+{% endblock %}

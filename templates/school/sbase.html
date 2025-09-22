@@ -1,0 +1,157 @@
+{% load static %}
+{% load group_filters %}
+
+<!DOCTYPE html>
+<html lang="en">
+   
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+      <title>Preskool - Dashboard</title>
+      <link rel="shortcut icon" href="{% static 'img/favicon.png' %}">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap">
+      <link rel="stylesheet" href="{% static 'plugins/bootstrap/css/bootstrap.min.css' %}">
+      <link rel="stylesheet" href="{% static 'plugins/fontawesome/css/fontawesome.min.css' %}">
+      <link rel="stylesheet" href="{% static 'plugins/fontawesome/css/all.min.css' %}">
+      <link rel="stylesheet" href="{% static 'css/style.css' %}">
+   </head>
+   <body>
+      <div class="main-wrapper">
+         <!-- Header -->
+         <div class="header">
+            <div class="header-left">
+               <a href="{% url 'student_dashboard' %}" class="logo">
+                  <img src="{% static 'img/logan.png' %}" alt="Logo">
+               </a>
+               <a href="{% url 'student_dashboard' %}" class="logo logo-small">
+                  <img src="{% static 'img/logan.png' %}" alt="Logo" width="30" height="30">
+               </a>
+            </div>
+
+            <a href="javascript:void(0);" id="toggle_btn">
+               <i class="fas fa-align-left"></i>
+            </a>
+
+            <div class="top-nav-search">
+   <form id="searchForm" method="GET" action="">
+      <input type="text" name="q" id="searchInput" class="form-control" placeholder="Search here" value="{{ query|default:'' }}">
+      <button class="btn" type="submit"><i class="fas fa-search"></i></button>
+   </form>
+</div>
+
+
+
+
+            <a class="mobile_btn" id="mobile_btn">
+               <i class="fas fa-bars"></i>
+            </a>
+
+            <ul class="nav user-menu">
+               <li class="nav-item dropdown has-arrow">
+                  <!-- ✅ fixed Bootstrap 5 dropdown -->
+                  <a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown" aria-expanded="false">
+                     <span class="user-img">
+                          {% if student.student_image %}
+    <img class="rounded-circle" src="{{ student.student_image.url }}" width="31" alt="User Image">
+{% else %}
+    <img class="rounded-circle" src="{% static 'img/avatar-02.jpg' %}" width="31" alt="Default Image">
+{% endif %}
+                     </span>
+                  </a>
+                  <div class="dropdown-menu dropdown-menu-end">
+                     <div class="user-header">
+                        <div class="avatar avatar-sm">
+                          {% if student.student_image %}
+    <img class="rounded-circle" src="{{ student.student_image.url }}" width="31" alt="User Image">
+{% else %}
+    <img class="rounded-circle" src="{% static 'img/avatar-02.jpg' %}" width="31" alt="Default Image">
+{% endif %}
+                        </div>
+                        <div class="user-text">
+                              <h6>{{ student_name }}</h6>
+                              <p class="text-muted mb-0">Student</p>
+                        </div>
+                     </div>
+                        <a href="{% url 'student_logout' %}" class="btn btn-danger dro" >Logout</a>
+                        <a href="" class="btn btn-danger dro" >My profile</a>
+                        
+                       
+               </li>
+            </ul>
+         </div>
+         <!-- /Header -->
+
+         <!-- Sidebar -->
+         <div class="sidebar" id="sidebar">
+            <div class="sidebar-inner slimscroll">
+               <div id="sidebar-menu" class="sidebar-menu">
+                  <ul>
+                     <li class="menu-title"><span>Main Menu</span></li>
+                     <li class="submenu active">
+                        <a href="#"><i class="fas fa-user-graduate"></i> <span> Dashboard</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                           <li><a href="{% url 'student_dashboard' %}">Student Dashboard</a></li>
+                        </ul>
+                     </li>
+                     <li class="submenu">
+                        <a href="#"><i class="fas fa-user-graduate"></i> <span>Your profile Details</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                           <li><a href="">Student Details</a></li>
+                        </ul>
+                     </li>
+                     <li class="submenu">
+                        <a href="#"><i class="fas fa-chalkboard-teacher"></i> <span> Teachers</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                           <li><a href="{% url 'S-teachers' %}">Teacher List</a></li>
+                        </ul>
+                     </li>
+                     <li class="submenu">
+                        <a href="#"><i class="fas fa-book-reader"></i> <span> Subjects</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                           <li><a href="{% url 'S-subjects' %}">Subject List</a></li>
+                        </ul>
+                     </li>
+                     <li class="menu-title"><span>Management</span></li>
+                     <li><a href="{% url 'S-holiday_list' %}"><i class="fas fa-holly-berry"></i> <span>Holiday</span></a></li>
+                     <li><a href="{% url 'S-fees'%}"><i class="fas fa-comment-dollar"></i> <span>Fees</span></a></li>
+                     <li><a href="{% url 'S-exam-list' %}"><i class="fas fa-clipboard-list"></i> <span>Exam list</span></a></li>
+                     <li><a href="{% url 'S-event-list' %}"><i class="fas fa-calendar-day"></i> <span>Events</span></a></li>
+                     <li><a href="{% url 'S-time-table' %}"><i class="fas fa-table"></i> <span>Time Table</span></a></li>
+                     <li><a href="{% url 'S-library' %}"><i class="fas fa-book"></i> <span>Library</span></a></li>
+                     <li class="menu-title"><span>Others</span></li>
+                     <li><a href="{% url 'S-sports' %}"><i class="fas fa-baseball-ball"></i> <span>Sports</span></a></li>
+                     <li><a href="{% url 'S-hostel' %}"><i class="fas fa-hotel"></i> <span>Hostel</span></a></li>
+                     <li><a href="{% url 'S-transport' %}"><i class="fas fa-bus"></i> <span>Transport</span></a></li>
+                  </ul>
+               </div>
+            </div>
+         </div>
+         <!-- /Sidebar -->
+
+         {% block body %}
+         {% endblock %}
+
+         <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+         <script src="{% static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+         <!-- Sidebar submenu toggle -->
+         <script>
+         document.addEventListener('DOMContentLoaded', function() {
+            const submenuLinks = document.querySelectorAll('.sidebar-menu li.submenu > a');
+            submenuLinks.forEach(link => {
+               link.addEventListener('click', function(e) {
+                  e.preventDefault();
+                  const submenu = this.nextElementSibling;
+                  document.querySelectorAll('.sidebar-menu ul ul').forEach(ul => ul.classList.remove('show'));
+                  document.querySelectorAll('.sidebar-menu li.submenu > a').forEach(a => a.classList.remove('subdrop'));
+                  submenu.classList.add('show');
+                  this.classList.add('subdrop');
+               });
+            });
+         });
+         </script>
+         
+
+
+    </body>
+</html>

@@ -1,0 +1,55 @@
+{% extends "school/tbase.html" %}
+{% block body %}
+{% load static %}
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <h3 class="page-title">Teacher Profile</h3>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        {% if teacher_detail and teacher_detail.image %}
+                            <img src="{{ teacher_detail.image.url }}" class="rounded-circle" width="150">
+                        {% else %}
+                            <img src="{% static 'img/profiles/avatar-01.jpg' %}" class="rounded-circle" width="150">
+                        {% endif %}
+                        <h4 class="mt-2">{{ teacher.name }}</h4>
+                        <p>{{ teacher.email }}</p>
+                    </div>
+
+                    <div class="col-md-8">
+                        <h5>Personal Info</h5>
+                        <p><strong>Gender:</strong> {{ teacher_detail.gender }}</p>
+                        <p><strong>DOB:</strong> {{ teacher_detail.dob }}</p>
+                        <p><strong>Address:</strong> {{ teacher_detail.address }}</p>
+                        <p><strong>City:</strong> {{ teacher_detail.city }}</p>
+                        <p><strong>State:</strong> {{ teacher_detail.state }}</p>
+                        <p><strong>Country:</strong> {{ teacher_detail.country }}</p>
+
+                        <h5>Professional Info</h5>
+                        <p><strong>Class Assigned:</strong> {{ teacher_detail.class_assigned }}</p>
+                        <p><strong>Section:</strong> {{ teacher_detail.section }}</p>
+                        <p><strong>Subjects:</strong>
+                            {% if teacher_detail.subjects.all %}
+                                {% for subject in teacher_detail.subjects.all %}
+                                    {{ subject.name }}{% if not forloop.last %}, {% endif %}
+                                {% endfor %}
+                            {% else %}
+                                Not Assigned
+                            {% endif %}
+                        </p>
+                        <p><strong>Joining Date:</strong> {{ teacher_detail.joining_date }}</p>
+                        <p><strong>Qualification:</strong> {{ teacher_detail.qualification }}</p>
+                        <p><strong>Experience:</strong> {{ teacher_detail.experience }} Years</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

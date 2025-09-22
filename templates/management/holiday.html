@@ -1,0 +1,92 @@
+{% extends 'school/tbase.html' %}
+{% load static %}
+{% block body %}
+
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title">Holiday List</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'teacher_dashboard' %}">Dashboard</a></li>
+                        <li class="breadcrumb-item active">List</li>
+                    </ul>
+                </div>
+                <div class="col-auto">
+                    <a href="{% url 'add_holiday' %}" class="btn btn-primary">Add Holiday</a>
+                </div>
+            </div>
+        </div>
+{% if messages %}
+        {% for message in messages %}
+        <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" role="alert">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Holiday Id</th>
+                                        <th>Name</th>
+                                        <th>Type</th>
+                                        <th>Start Date</th>
+                                        <th>End Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for holiday in holidays %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ holiday.holiday_id }}</td>
+                                        <td>{{ holiday.name }}</td>
+                                        <td>{{ holiday.holiday_type }}</td>
+                                        <td>{{ holiday.start_date|date:'d-m-Y' }}</td>
+                                        <td>{{ holiday.end_date|date:'d-m-Y' }}</td>
+                                        <td>
+                                            <a href="{% url 'edit_holiday' holiday.id %}" class="btn btn-sm btn-warning">Edit</a>
+                                            <a href="{% url 'delete-holiday' holiday.id %}" class="btn btn-sm btn-danger" onclick="if(confirm('Are you sure you want to delete this holiday?')) ">
+                                                Delete</a>
+                                        </td>
+                                       
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="7" class="text-center">No holidays found.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2025 Learnora School Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-right">
+                    <p class="mb-0">Version 1.0</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends 'school/tbase.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block body %}
+
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title">Add Event</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'event-list' %}">Events</a></li>
+                        <li class="breadcrumb-item active">Add Event</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Event Form -->
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-12">
+                                    <h5 class="form-title mb-3"><span>Event Information</span></h5>
+                                </div>
+
+                                <!-- Title -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        {{ form.title.label_tag }}
+                                        {{ form.title|add_class:"form-control" }}
+                                        {% if form.title.errors %}
+                                            <div class="text-danger">{{ form.title.errors }}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- Description -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        {{ form.description.label_tag }}
+                                        {{ form.description|add_class:"form-control" }}
+                                        {% if form.description.errors %}
+                                            <div class="text-danger">{{ form.description.errors }}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- Start Date & Time -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        {{ form.start_datetime.label_tag }}
+                                        {{ form.start_datetime|add_class:"form-control" }}
+                                        {% if form.start_datetime.errors %}
+                                            <div class="text-danger">{{ form.start_datetime.errors }}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- End Date & Time -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        {{ form.end_datetime.label_tag }}
+                                        {{ form.end_datetime|add_class:"form-control" }}
+                                        {% if form.end_datetime.errors %}
+                                            <div class="text-danger">{{ form.end_datetime.errors }}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- Category -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        {{ form.category.label_tag }}
+                                        {{ form.category|add_class:"form-control" }}
+                                        {% if form.category.errors %}
+                                            <div class="text-danger">{{ form.category.errors }}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- Status -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        {{ form.status.label_tag }}
+                                        {{ form.status|add_class:"form-control" }}
+                                        {% if form.status.errors %}
+                                            <div class="text-danger">{{ form.status.errors }}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- Location -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        {{ form.location.label_tag }}
+                                        {{ form.location|add_class:"form-control" }}
+                                        {% if form.location.errors %}
+                                            <div class="text-danger">{{ form.location.errors }}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- Attendees Count -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        {{ form.attendees_count.label_tag }}
+                                        {{ form.attendees_count|add_class:"form-control" }}
+                                        {% if form.attendees_count.errors %}
+                                            <div class="text-danger">{{ form.attendees_count.errors }}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="col-12 mt-3">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-plus mr-1"></i> Add Event
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="mb-0">© 2024 Student Management System. All rights reserved.</p>
+    </footer>
+
+</div>
+
+{% endblock %}

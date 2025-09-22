@@ -1,0 +1,156 @@
+{% load static %}
+{% load group_filters %}
+
+<!DOCTYPE html>
+<html lang="en">
+   
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+      <title>Preskool - Dashboard</title>
+      <link rel="shortcut icon" href="{% static 'img/favicon.png' %}">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap">
+      <link rel="stylesheet" href="{% static 'plugins/bootstrap/css/bootstrap.min.css' %}">
+      <link rel="stylesheet" href="{% static 'plugins/fontawesome/css/fontawesome.min.css' %}">
+      <link rel="stylesheet" href="{% static 'plugins/fontawesome/css/all.min.css' %}">
+      <link rel="stylesheet" href="{% static 'css/style.css' %}">
+   </head>
+   <body>
+      <div class="main-wrapper">
+         <div class="header">
+            <div class="header-left">
+
+               <a href="{% url 'teacher_dashboard' %}" class="logo">
+                  <img src="{% static 'img/logan.png' %}" alt="Logo">
+               </a>
+               <a href="{% url 'teacher_dashboard' %}" class="logo logo-small">
+                  <img src="{% static 'img/logan.png' %}" alt="Logo" width="30" height="30">
+               </a>
+          
+            </div>
+
+            <a href="javascript:void(0);" id="toggle_btn">
+               <i class="fas fa-align-left"></i>
+            </a>
+
+            <div class="top-nav-search">
+               <form id="searchForm" onsubmit="return false;">
+                  <input type="text" id="searchInput" class="form-control" placeholder="Search here">
+                  <button class="btn" type="button"><i class="fas fa-search"></i></button>
+               </form>
+            </div>
+
+            <a class="mobile_btn" id="mobile_btn">
+               <i class="fas fa-bars"></i>
+            </a>
+
+            <ul class="nav user-menu">
+               <li class="nav-item dropdown has-arrow">
+                   <a href="#" class="dropdown-toggle nav-link" data-bs-toggle="dropdown" aria-expanded="false">
+                     <span class="user-img">
+                        <img class="rounded-circle" src="{% static 'img/profiles/avatar-01.jpg' %}" width="31" alt="User Image">
+                     </span>
+                  </a>
+                  <div class="dropdown-menu dropdown-menu-end">
+                     <div class="user-header">
+                        <div class="avatar avatar-sm">
+                           <img src="{% static 'img/profiles/avatar-01.jpg' %}" alt="User Image" class="avatar-img rounded-circle">
+                        </div>
+                        <div class="user-text">
+                        
+                              <h6>{{ teacher_name }}</h6>
+                              <p class="text-muted mb-0">Teacher</p>
+                        </div>
+                     </div>
+                        <a href="{% url 'teacher_logout' %}" class="btn btn-danger dropdown-item">Logout</a>
+                        <a class="dropdown-item" href="">My Profile</a> 
+                                    
+                  </div>
+               </li>
+            </ul>
+         </div>
+
+         <div class="sidebar" id="sidebar">
+            <div class="sidebar-inner slimscroll">
+               <div id="sidebar-menu" class="sidebar-menu">
+                  <ul>
+                     <li class="menu-title"><span>Main Menu</span></li>
+                     <li class="submenu active">
+                        <a href="#"><i class="fas fa-user-graduate"></i> <span> Dashboard</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                           <li><a href="{% url 't-dashboard' %}">Teacher Dashboard</a></li>
+                           <!-- <li><a href="{% url 'student_dashboard' %}">Student Dashboard</a></li> -->
+                        </ul>
+                     </li>
+                     <li class="submenu">
+                        <a href="#"><i class="fas fa-user-graduate"></i> <span> Students</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                           <li><a href="{% url 'student_list' %}">Student List</a></li>
+                           <li><a href="{% url 'add_student'  %}">Student Add</a></li>
+                        </ul>
+                     </li>
+                     <li class="submenu">
+                        <a href="#"><i class="fas fa-chalkboard-teacher"></i> <span> Teachers</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                           <li><a href="{% url 'teachers' %}">Teacher List</a></li>
+                           <li><a href="{% url 'Add-teacher-details' %}">Add Your Details</a></li>
+                        </ul>
+                     </li>
+                     <li class="submenu">
+                        <a href="#"><i class="fas fa-book-reader"></i> <span> Subjects</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                           <li><a href="{% url 'subjects' %}">Subject List</a></li>
+                           <li><a href="{% url 'add-subject' %}">Subject Add</a></li>
+                        </ul>
+                     </li>
+                     <li class="menu-title"><span>Management</span></li>
+                     <li class="submenu">
+                        <a href="#"><i class="fas fa-file-invoice-dollar"></i> <span> Accounts</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                           <li><a href="{% url 'fee_collection_list' %}">Fees Collection</a></li>
+                           <li><a href="{% url 'expenses_list' %}">Expenses</a></li>
+                           
+                        </ul>
+                     </li>
+                     <li><a href="{% url 'holiday_list' %}"><i class="fas fa-holly-berry"></i> <span>Holiday</span></a></li>
+                     <li><a href="{% url 'fees'%}"><i class="fas fa-comment-dollar"></i> <span>Fees</span></a></li>
+                     <li><a href="{% url 'exam-list' %}"><i class="fas fa-clipboard-list"></i> <span>Exam list</span></a></li>
+                     <li><a href="{% url 'event-list' %}"><i class="fas fa-calendar-day"></i> <span>Events</span></a></li>
+                     <li><a href="{% url 'time-table' %}"><i class="fas fa-table"></i> <span>Time Table</span></a></li>
+                     <li><a href="{% url 'library' %}"><i class="fas fa-book"></i> <span>Library</span></a></li>
+                     <li class="menu-title"><span>Others</span></li>
+                     <li><a href="{% url 'sports' %}"><i class="fas fa-baseball-ball"></i> <span>Sports</span></a></li>
+                     <li><a href="{% url 'hostel' %}"><i class="fas fa-hotel"></i> <span>Hostel</span></a></li>
+                     <li><a href="{% url 'transport' %}"><i class="fas fa-bus"></i> <span>Transport</span></a></li>
+                  </ul>
+               </div>
+            </div>
+         </div>
+
+         {% block body %}
+         {% endblock %}
+
+         <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+         <script src="{% static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+         <script src="{% static 'js/script.js' %}"></script>
+
+
+
+         <script>
+         document.addEventListener('DOMContentLoaded', function() {
+            const submenuLinks = document.querySelectorAll('.sidebar-menu li.submenu > a');
+            submenuLinks.forEach(link => {
+               link.addEventListener('click', function(e) {
+                  e.preventDefault();
+                  const submenu = this.nextElementSibling;
+                  document.querySelectorAll('.sidebar-menu ul ul').forEach(ul => ul.classList.remove('show'));
+                  document.querySelectorAll('.sidebar-menu li.submenu > a').forEach(a => a.classList.remove('subdrop'));
+                  submenu.classList.add('show');
+                  this.classList.add('subdrop');
+               });
+            });
+         });
+         </script>
+    </body>
+</html>

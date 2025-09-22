@@ -1,0 +1,11 @@
+<li class="submenu">
+                        <a href=""><i class="fas fa-shield-alt"></i> <span> Authentication </span> <span class="menu-arrow"></span></a>
+                        <ul>
+                           <li><a href="{% url 'login' %}">Login</a></li>
+                           <li><a href="{% url 'signup' %}">Register</a></li>
+                           <li><a href="{% url 'forgot-password' %}">Forgot Password</a></li>
+                           <li><a href="">Error Page</a></li>
+                        </ul>
+                     </li>
+
+----from base.html ( Authentication )

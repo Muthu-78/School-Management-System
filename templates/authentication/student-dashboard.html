@@ -1,0 +1,480 @@
+{% extends 'school/sbase.html' %}
+{% load static %}
+{% block body %}
+
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <h3 class="page-title">
+                        {% if student_name %}
+                            Welcome back, {{ student_name }}!
+                        {% else %}
+                            Student Dashboard
+                        {% endif %}
+                    </h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item active">Student Dashboard</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats Row -->
+        <div class="row">
+            <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                <div class="card bg-nine w-100">
+                    <div class="card-body">
+                        <div class="db-widgets d-flex justify-content-between align-items-center">
+                            <div class="db-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="db-info">
+                                <h3>{{ enrolled_subjects_count|default:"--" }}</h3>
+                                <h6>Enrolled Subjects</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                <div class="card bg-six w-100">
+                    <div class="card-body">
+                        <div class="db-widgets d-flex justify-content-between align-items-center">
+                            <div class="db-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="db-info">
+                                <h3>{{ upcoming_exams_count|default:"--" }}</h3>
+                                <h6>Upcoming Exams</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                <div class="card bg-ten w-100">
+                    <div class="card-body">
+                        <div class="db-widgets d-flex justify-content-between align-items-center">
+                            <div class="db-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="db-info">
+                                <h3>₹{{ pending_fees|floatformat:0|default:"--" }}</h3>
+                                <h6>Pending Fees</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                <div class="card bg-eleven w-100">
+                    <div class="card-body">
+                        <div class="db-widgets d-flex justify-content-between align-items-center">
+                            <div class="db-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="db-info">
+                                <h3>{{ upcoming_events_count|default:"--" }}</h3>
+                                <h6>Upcoming Events</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Main Dashboard Content -->
+            <div class="col-12 col-lg-12 col-xl-9">
+                <!-- Today's Schedule -->
+                <div class="card flex-fill">
+                    <div class="card-header">
+                        <div class="row align-items-center">
+                            <div class="col-6">
+                                <h5 class="card-title">Today's Schedule</h5>
+                            </div>
+                            <div class="col-6">
+                                <span class="float-right view-link"><a href="{% url 'S-time-table' %}">View Full Timetable</a></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        {% if today_schedule %}
+                            <div class="row">
+                                {% for class in today_schedule %}
+                                <div class="col-12 col-lg-6 col-xl-6 mb-3">
+                                    <div class="schedule-item">
+                                        <div class="schedule-time">
+                                            <i class="fas fa-clock"></i>
+                                            {{ class.start_time|time:"g:i A" }} - {{ class.end_time|time:"g:i A" }}
+                                        </div>
+                                        <div class="schedule-details">
+                                            <h6>{{ class.subject }}</h6>
+                                            <p><i class="fas fa-user"></i> {{ class.teacher_name }}</p>
+                                            <p><i class="fas fa-map-marker-alt"></i> Class {{ class.class_name }} {{ class.section }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="text-center py-4">
+                                <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                                <h5>No classes scheduled for today</h5>
+                                <p class="text-muted">Enjoy your free day!</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Quick Access Cards -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title">Quick Access</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3 col-sm-6 mb-3">
+                                        <a href="{% url 'S-fees' %}" class="quick-access-card">
+                                            <div class="card border-info">
+                                                <div class="card-body text-center">
+                                                    <i class="fas fa-credit-card fa-2x text-info mb-2"></i>
+                                                    <h6>View Fees</h6>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-md-3 col-sm-6 mb-3">
+                                        <a href="{% url 'S-library' %}" class="quick-access-card">
+                                            <div class="card border-success">
+                                                <div class="card-body text-center">
+                                                    <i class="fas fa-book fa-2x text-success mb-2"></i>
+                                                    <h6>Library Books</h6>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-md-3 col-sm-6 mb-3">
+                                        <a href="{% url 'S-transport' %}" class="quick-access-card">
+                                            <div class="card border-warning">
+                                                <div class="card-body text-center">
+                                                    <i class="fas fa-bus fa-2x text-warning mb-2"></i>
+                                                    <h6>Transport Info</h6>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-md-3 col-sm-6 mb-3">
+                                        <a href="{% url 'S-hostel' %}" class="quick-access-card">
+                                            <div class="card border-secondary">
+                                                <div class="card-body text-center">
+                                                    <i class="fas fa-home fa-2x text-secondary mb-2"></i>
+                                                    <h6>Hostel Info</h6>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Items -->
+                <div class="row">
+                    <div class="col-12 col-lg-6 d-flex">
+                        <div class="card flex-fill">
+                            <div class="card-header">
+                                <div class="row align-items-center">
+                                    <div class="col-6">
+                                        <h5 class="card-title">Upcoming Exams</h5>
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="float-right view-link"><a href="{% url 'S-exam-list' %}">View All</a></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                {% if upcoming_exams %}
+                                    {% for exam in upcoming_exams %}
+                                    <div class="exam-item mb-3">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">{{ exam.name }}</h6>
+                                                <p class="mb-1 text-muted">{{ exam.subject }}</p>
+                                                <small><i class="fas fa-calendar"></i> {{ exam.event_date|date:"M d, Y" }}</small>
+                                            </div>
+                                            <div class="text-right">
+                                                <small class="text-muted">{{ exam.start_time|time:"g:i A" }}</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="text-center py-3">
+                                        <i class="fas fa-clipboard-list fa-2x text-muted mb-2"></i>
+                                        <p class="text-muted">No upcoming exams</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 d-flex">
+                        <div class="card flex-fill">
+                            <div class="card-header">
+                                <div class="row align-items-center">
+                                    <div class="col-6">
+                                        <h5 class="card-title">Recent Events</h5>
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="float-right view-link"><a href="{% url 'S-event-list' %}">View All</a></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                {% if recent_events %}
+                                    {% for event in recent_events %}
+                                    <div class="event-item mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="event-category-badge bg-{{ event.category|default:'primary' }}">
+                                                {% if event.category == 'academic' %}
+                                                    <i class="fas fa-graduation-cap"></i>
+                                                {% elif event.category == 'sports' %}
+                                                    <i class="fas fa-trophy"></i>
+                                                {% elif event.category == 'cultural' %}
+                                                    <i class="fas fa-music"></i>
+                                                {% else %}
+                                                    <i class="fas fa-calendar"></i>
+                                                {% endif %}
+                                            </div>
+                                            <div class="ml-3">
+                                                <h6 class="mb-1">{{ event.title }}</h6>
+                                                <small class="text-muted">{{ event.start_datetime|date:"M d, Y" }}</small>
+                                                <span class="badge badge-{{ event.status|lower|default:'primary' }} ml-2">{{ event.status|default:'Upcoming' }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                {% else %}
+                                    <div class="text-center py-3">
+                                        <i class="fas fa-calendar-alt fa-2x text-muted mb-2"></i>
+                                        <p class="text-muted">No recent events</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-12 col-lg-12 col-xl-3 d-flex">
+                <div class="card flex-fill">
+                    <div class="card-header">
+                        <h5 class="card-title">More Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="action-links">
+                            <a href="{% url 'S-subjects' %}" class="btn btn-outline-primary btn-block mb-2">
+                                <i class="fas fa-book-open"></i> View Subjects
+                            </a>
+                            <a href="{% url 'S-teachers' %}" class="btn btn-outline-success btn-block mb-2">
+                                <i class="fas fa-chalkboard-teacher"></i> Teachers
+                            </a>
+                            <a href="{% url 'S-sports' %}" class="btn btn-outline-warning btn-block mb-2">
+                                <i class="fas fa-running"></i> Sports Events
+                            </a>
+                            <a href="{% url 'S-holiday_list' %}" class="btn btn-outline-info btn-block mb-2">
+                                <i class="fas fa-calendar-day"></i> Holidays
+                            </a>
+                        </div>
+
+                        <!-- Upcoming Holidays -->
+                        <div class="upcoming-holidays mt-4">
+                            <h6 class="mb-3">Upcoming Holidays</h6>
+                            {% if upcoming_holidays %}
+                                {% for holiday in upcoming_holidays %}
+                                <div class="holiday-item mb-2">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <small class="font-weight-bold">{{ holiday.name }}</small>
+                                            <br>
+                                            <small class="text-muted">
+                                                {{ holiday.start_date|date:"M d" }}
+                                                {% if holiday.start_date != holiday.end_date %} - {{ holiday.end_date|date:"M d" }}{% endif %}
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-muted small">No upcoming holidays</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Student Info Card (if available) -->
+                        {% if student %}
+                        <div class="student-info mt-4">
+                            <h6 class="mb-3">My Info</h6>
+                            <div class="info-card">
+                                {% if student.student_image %}
+                                    <img src="{{ student.student_image.url }}" alt="Student Photo" class="student-thumb mb-2">
+                                {% endif %}
+                                <p class="mb-1"><strong>ID:</strong> {{ student.student_id }}</p>
+                                <p class="mb-1"><strong>Class:</strong> {{ student.student_class }} {{ student.section }}</p>
+                                <p class="mb-0"><strong>Admission:</strong> {{ student.admission_number }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2025 Learnora School Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-right">
+                    <p class="mb-0">Version 1.0</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'js/popper.min.js' %}"></script>
+<script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+<script src="{% static 'js/script.js' %}"></script>
+
+<style>
+/* Custom Dashboard Styles */
+.schedule-item {
+    border-left: 4px solid #007bff;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.schedule-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.schedule-time {
+    color: #007bff;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.quick-access-card {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.quick-access-card:hover {
+    text-decoration: none;
+    transform: translateY(-5px);
+}
+
+.quick-access-card .card {
+    transition: all 0.3s ease;
+}
+
+.quick-access-card:hover .card {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.event-category-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.bg-academic { background-color: #007bff; }
+.bg-sports { background-color: #28a745; }
+.bg-cultural { background-color: #dc3545; }
+.bg-meeting { background-color: #6c757d; }
+.bg-holiday { background-color: #ffc107; }
+.bg-primary { background-color: #007bff; }
+
+.badge-upcoming { background-color: #17a2b8; }
+.badge-ongoing { background-color: #28a745; }
+.badge-completed { background-color: #6c757d; }
+.badge-cancelled { background-color: #dc3545; }
+
+.holiday-item {
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    border-left: 3px solid #ffc107;
+}
+
+.exam-item {
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    border-left: 3px solid #28a745;
+}
+
+.event-item {
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.action-links .btn {
+    transition: all 0.3s ease;
+}
+
+.action-links .btn:hover {
+    transform: translateY(-2px);
+}
+
+.student-thumb {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #dee2e6;
+}
+
+.info-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .schedule-item {
+        margin-bottom: 15px;
+    }
+    
+    .quick-access-card {
+        margin-bottom: 10px;
+    }
+}
+</style>
+
+{% endblock %}

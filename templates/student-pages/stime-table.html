@@ -1,0 +1,78 @@
+{% extends 'school/sbase.html' %}
+{% load static %}
+
+{% block body %}
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title">Time Table</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'student_dashboard' %}">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Time Lable List</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped custom-table mb-0">
+                <thead>
+                    <tr>
+                        <th>Teacher Name</th>
+                        <th>Class</th>
+                        <th>Section</th>
+                        <th>Subject</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for timetable in timetables %}
+                    <tr>
+                        <td>{{ timetable.teacher_name }}</td>
+                        <td>{{ timetable.class_name }}</td>
+                        <td>{{ timetable.section }}</td>
+                        <td>{{ timetable.subject }}</td>
+                        <td>{{ timetable.start_time }}</td>
+                        <td>{{ timetable.end_time }}</td>
+                        <td>{{ timetable.date }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center">No Time Table Entries Found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2025 Learnora School Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-right">
+                    <p class="mb-0">Version 1.0</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    </div>
+</div>
+<script src="{%static 'js/jquery-3.6.0.min.js '%}"></script>
+<script src="{%static 'js/popper.min.js' %}"></script>
+<script src="{%static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+<script src="{%static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+<script src="{%static 'plugins/apexchart/apexcharts.min.js' %}"></script>
+<script src="{%static 'plugins/apexchart/chart-data.js' %}"></script>
+<script src="{%static 'plugins/simple-calendar/jquery.simple-calendar.js' %}"></script>
+<script src="{%static 'js/calander.js' %}"></script>
+<script src="{%static 'js/circle-progress.min.js' %}"></script>
+<script src="{%static 'js/script.js' %}"></script>
+{% endblock %}

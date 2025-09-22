@@ -1,0 +1,131 @@
+{% extends 'school/sbase.html' %}
+{% load static %}
+{% block body %}
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title">Hostel</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'student_dashboard'%}">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Hostel</li>
+                    </ul>
+                </div>
+                <div class="col-auto text-right float-right ml-auto">
+                    <a href="#" onclick="downloadCSV()" class="btn btn-outline-primary mr-2"><i
+                            class="fas fa-download"></i> Download</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card card-table">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-center mb-0 datatable">
+                                <thead>
+                                    <tr>
+                                        <th>Block</th>
+                                        <th>Room No</th>
+                                        <th>Room Type</th>
+                                        <th>No of Beds</th>
+                                        <th>Cost per Bed</th>
+                                        <th>Availability</th>
+                                        
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for rooms in rooms_list %}
+                                    <tr>
+                                        <td>{{rooms.block}}</td>
+                                        <td>{{rooms.room_number}}</td>
+                                        <td>{{rooms.room_type}}</td>
+                                        <td>{{rooms.no_of_beds}}</td>
+                                        <td>{{rooms.cost_per_bed}}</td>
+
+                                        <td>
+                                            {% if rooms.availability == "Available" %}
+                                            <span class="badge badge-success">{{ rooms.availability }}</span>
+                                            {% elif rooms.availability == "Not_Available" %}
+                                            <span class="badge badge-danger">{{ rooms.availability }}</span>
+                                            {% else %}
+                                            <span class="badge"
+                                                style="background-color: rgb(225, 225, 89); color: black;">Full</span>
+                                            {% endif %}
+                                        </td>
+
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2025 Learnora School Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-right">
+                    <p class="mb-0">Version 1.0</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+
+</div>
+
+
+
+
+<script>
+    function downloadCSV() {
+        let table = document.querySelector("table");
+        let rows = table.querySelectorAll("tr");
+        let csv = [];
+
+        rows.forEach(row => {
+            let cols = row.querySelectorAll("td, th");
+            let rowData = [];
+            cols.forEach(col => rowData.push(col.innerText.trim()));
+            csv.push(rowData.join(","));
+        });
+
+        let csvContent = "data:text/csv;charset=utf-8," + csv.join("\n");
+        let link = document.createElement("a");
+        link.setAttribute("href", encodeURI(csvContent));
+        link.setAttribute("download", "hostel.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+<script src="{%static 'js/jquery-3.6.0.min.js '%}"></script>
+<script src="{%static 'js/popper.min.js' %}"></script>
+<script src="{%static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+<script src="{%static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+<script src="{%static 'plugins/apexchart/apexcharts.min.js' %}"></script>
+<script src="{%static 'plugins/apexchart/chart-data.js' %}"></script>
+<script src="{%static 'plugins/simple-calendar/jquery.simple-calendar.js' %}"></script>
+<script src="{%static 'js/calander.js' %}"></script>
+<script src="{%static 'js/circle-progress.min.js' %}"></script>
+<script src="{%static 'js/script.js' %}"></script>
+</body>
+
+<!-- Mirrored from preschool.dreamguystech.com/html-template/sports.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 28 Oct 2021 11:11:59 GMT -->
+
+</html>
+
+{% endblock %}

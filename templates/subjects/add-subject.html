@@ -1,0 +1,76 @@
+{% extends 'school/tbase.html' %}
+{% load static %}
+{% block body %}
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title">Add Subject</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'subjects' %}">Subjects</a></li>
+                        <li class="breadcrumb-item active">Add Subject</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-12">
+                                    <h5 class="form-title"><span>Subject Information</span></h5>
+                                </div>
+
+                                <!-- Subject ID -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Subject ID</label>
+                                        <input type="text" name="id" class="form-control" placeholder="Enter Subject ID" required>
+                                    </div>
+                                </div>
+
+                                <!-- Subject Name as Dropdown -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Subject Name</label>
+                                        <select name="name" class="form-control" required>
+                                            <option value="" disabled selected>Select Subject</option>
+                                            {% for code ,display in subject_choices %}
+                                                <option value="{{ code }}">{{ display }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Class Number -->
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Class</label>
+                                        <select name="class_number" class="form-control" required>
+                                            <option value="" disabled selected>Select Class</option>
+                                            {% for code, display in class_choices %}
+                                            <option value="{{ code }}">{{ display }}</option>
+                                            {% endfor %}
+                                        </select>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary">Submit</button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

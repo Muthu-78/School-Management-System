@@ -1,0 +1,127 @@
+{% extends 'school/tbase.html' %}
+{% load static %}
+{% block body %}
+
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title">Expenses</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'teacher_dashboard' %}">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Expenses</li>
+                    </ul>
+                </div>
+                <div class="col-auto text-right float-right ml-auto">
+                    <a href="#" onclick="downloadCSV()" class="btn btn-outline-primary mr-2">
+                        <i class="fas fa-download"></i> Download
+                    </a>
+                    <a href="{% url 'add-expenses' %}" class="btn btn-primary"><i class="fas fa-plus"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card card-table">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-center mb-0 datatable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Item Name</th>
+                                        <th>Quantity</th>
+                                        <th>Amount</th>
+                                        <th>Source</th>
+                                        <th>Purchase Date</th>
+                                        <th>Purchased By</th>
+                                        <th>Payment Mode</th>
+                                        <th>Bill No</th>
+                                        <th>Category</th>
+                                        <th>Approved By</th>
+                                        <th>Remarks</th>
+                                        <th>Attachments</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for expense in expenses %}
+                                    <tr>
+                                        <td>{{ expense.id }}</td>
+                                        <td>{{ expense.item_name }}</td>
+                                        <td>{{ expense.item_quantity }}</td>
+                                        <td>${{ expense.amount }}</td>
+                                        <td>{{ expense.purchase_source }}</td>
+                                        <td>{{ expense.purchase_date|date:"d M Y" }}</td>
+                                        <td>{{ expense.purchased_by.get_full_name }}</td>
+                                        <td>{{ expense.payment_mode|capfirst }}</td>
+                                        <td>{{ expense.bill_number }}</td>
+                                        <td>{{ expense.category }}</td>
+                                        <td>{{ expense.approved_by }}</td>
+                                        <td>{{ expense.remarks }}</td>
+                                        <td>
+                                            {% if expense.attachments %}
+                                                <a href="{{ expense.attachments.url }}" target="_blank">View</a>
+                                            {% else %}
+                                                -
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="13" class="text-center">No expenses found.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2025 Learnora School Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-right">
+                    <p class="mb-0">Version 1.0</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+function downloadCSV() {
+    let table = document.querySelector("table");
+    let rows = table.querySelectorAll("tr");
+    let csv = [];
+
+    rows.forEach(row => {
+        let cols = row.querySelectorAll("td, th");
+        let rowData = [];
+        cols.forEach(col => rowData.push(col.innerText.trim()));
+        csv.push(rowData.join(","));
+    });
+
+    let csvContent = "data:text/csv;charset=utf-8," + csv.join("\n");
+    let link = document.createElement("a");
+    link.setAttribute("href", encodeURI(csvContent));
+    link.setAttribute("download", "Expenses.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+</script>
+
+</body>
+</html>
+
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'school/tbase.html' %}
+{% load static %}
+{% block body %}
+
+
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title">Add Rooms</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'hostel' %}">Hostel</a></li>
+                        <li class="breadcrumb-item active">Add Rooms</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-12">
+                                    <h5 class="form-title"><span>Room Information</span></h5>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Block</label>
+                                        <input type="text" class="form-control" name="block" required>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Room No</label>
+                                        <input type="text" class="form-control" name="room_number" required>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Room Type</label>
+                                        <select class="form-control" name="room_type" required>
+                                            <option>Select Type</option>
+                                            <option value="Normal">Normal</option>
+                                            <option value="AC">AC</option>
+                                            <option value="Suite">Suite</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>No of Beds</label>
+                                        <input type="text" class="form-control" name="Number_of_beds" required>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Cose per Bed</label>
+                                        <input type="text" class="form-control" name="cost_per_bed" required>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Availability</label>
+                                        <select class="form-control" name="Availability" required>
+                                            <option>Select Availability</option>
+                                            <option value="Available">Available</option>
+                                            <option value="Occupied">Not Available</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary">Submit</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+
+
+</body>
+
+<!-- Mirrored from preschool.dreamguystech.com/html-template/sports.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 28 Oct 2021 11:11:59 GMT -->
+
+</html>
+
+{% endblock %}

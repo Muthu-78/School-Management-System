@@ -1,0 +1,82 @@
+{% extends 'school/tbase.html' %}
+{% load static %}
+{% block body %}
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title">Add Fee Collection</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'index' %}">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'fee_collection_list' %}">Fees Collections</a></li>
+                        <li class="breadcrumb-item active">Add Fee</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        {% for message in messages %}
+        <script>alert('{{ message }}');</script>
+        {% endfor %}
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label>Student ID</label>
+                                <input type="text" name="student_id" class="form-control" placeholder="Student ID" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Student Name</label>
+                                <input type="text" name="student_name" class="form-control" placeholder="Student Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Gender</label>
+                                <select name="gender" class="form-control" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Class</label>
+                                <select name="student_class" class="form-control" required>
+                                    <option value="">Select Class</option>
+                                    {% for c in classes %}
+                                    <option value="{{ c }}">{{ c }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Fee Type</label>
+                                <select name="fee_type" class="form-control" required>
+                                    <option value="">Select Fee Type</option>
+                                    {% for ft in fee_types %}
+                                    <option value="{{ ft }}">{{ ft }}</option>
+                                    {% endfor %}
+                                    </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Amount</label>
+                                <input type="number" step="0.01" name="amount" class="form-control"
+                                    placeholder="Amount" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Paid Date</label>
+                                <input type="date" name="paid_date" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Fee</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,210 @@
+{% extends 'school/sbase.html' %}
+{% load static %}
+{% block body %}
+
+<div class="page-wrapper">
+    <div class="content container-fluid">
+        <div class="page-header">
+            <div class="row">
+                <div class="col-sm-12">
+                    <h3 class="page-title">Student Details</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'student_dashboard' %}">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Student Details</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="about-info">
+                            <h4>Student Information</h4>
+                            <div class="media mt-3">
+                                {% if student.student_image %}
+                                    <img src="{{ student.student_image.url }}" class="mr-3 rounded-circle" alt="Student Photo" width="" height="100">
+                                {% else %}
+                                    <img src="{% static 'assets/img/avatar-02.jpeg' %}" class="mr-3 rounded-circle" alt="Default Photo" width="100" height="100">
+                                {% endif %}
+                                
+                                <div class="media-body">
+                                    <ul>
+                                        <li>
+                                            <span class="title-span">Full Name: </span>
+                                            <span class="info-span">{{ student.get_full_name }}</span>
+                                        </li>
+                                        <li>
+                                            <span class="title-span">Student ID: </span>
+                                            <span class="info-span">{{ student.student_id|default:"Not Assigned" }}</span>
+                                        </li>
+                                        <li>
+                                            <span class="title-span">Class: </span>
+                                            <span class="info-span">{{ student.student_class }}</span>
+                                        </li>
+                                        <li>
+                                            <span class="title-span">Section: </span>
+                                            <span class="info-span">{{ student.section|default:"Not Assigned" }}</span>
+                                        </li>
+                                        <li>
+                                            <span class="title-span">Mobile: </span>
+                                            <span class="info-span">{{ student.mobile_number|default:"Not Provided" }}</span>
+                                        </li>
+                                        <li>
+                                            <span class="title-span">Email: </span>
+                                            <span class="info-span">{{ student.email }}</span>
+                                        </li>
+                                        <li>
+                                            <span class="title-span">Gender: </span>
+                                            <span class="info-span">{{ student.gender|default:"Not Specified" }}</span>
+                                        </li>
+                                        <li>
+                                            <span class="title-span">Date of Birth: </span>
+                                            <span class="info-span">{{ student.date_of_birth|date:"F d, Y"|default:"Not Provided" }}</span>
+                                        </li>
+                                        <li>
+                                            <span class="title-span">Admission Number: </span>
+                                            <span class="info-span">{{ student.admission_number|default:"Not Assigned" }}</span>
+                                        </li>
+                                        <li>
+                                            <span class="title-span">Joining Date: </span>
+                                            <span class="info-span">{{ student.joining_date|date:"F d, Y"|default:"Not Provided" }}</span>
+                                        </li>
+                                        <li>
+                                            <span class="title-span">Religion: </span>
+                                            <span class="info-span">{{ student.religion|default:"Not Specified" }}</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parent Information -->
+                {% if student.parent %}
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="parent-info">
+                            <h4>Parent Information</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Father Details</h5>
+                                    <ul>
+                                        <li><span class="title-span">Name: </span><span class="info-span">{{ student.parent.father_name }}</span></li>
+                                        <li><span class="title-span">Occupation: </span><span class="info-span">{{ student.parent.father_occupation }}</span></li>
+                                        <li><span class="title-span">Mobile: </span><span class="info-span">{{ student.parent.father_mobile }}</span></li>
+                                        <li><span class="title-span">Email: </span><span class="info-span">{{ student.parent.father_email }}</span></li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Mother Details</h5>
+                                    <ul>
+                                        <li><span class="title-span">Name: </span><span class="info-span">{{ student.parent.mother_name }}</span></li>
+                                        <li><span class="title-span">Occupation: </span><span class="info-span">{{ student.parent.mother_occupation }}</span></li>
+                                        <li><span class="title-span">Mobile: </span><span class="info-span">{{ student.parent.mother_mobile }}</span></li>
+                                        <li><span class="title-span">Email: </span><span class="info-span">{{ student.parent.mother_email }}</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address Information -->
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <h5>Present Address</h5>
+                        <p>{{ student.parent.present_address }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Permanent Address</h5>
+                        <p>{{ student.parent.permanent_address }}</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Transport Information -->
+                {% if student.transport_route %}
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h4>Transport Information</h4>
+                        <ul>
+                            <li><span class="title-span">Route: </span><span class="info-span">{{ student.transport_route.route_name }}</span></li>
+                            <li><span class="title-span">Vehicle Number: </span><span class="info-span">{{ student.transport_route.vehicle_number }}</span></li>
+                            <li><span class="title-span">Driver: </span><span class="info-span">{{ student.transport_route.driver_name }}</span></li>
+                            <li><span class="title-span">Driver Contact: </span><span class="info-span">{{ student.transport_route.contact_number }}</span></li>
+                        </ul>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Hostel Information -->
+                {% if student.hostel_room %}
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h4>Hostel Information</h4>
+                        <ul>
+                            <li><span class="title-span">Block: </span><span class="info-span">{{ student.hostel_room.block }}</span></li>
+                            <li><span class="title-span">Room Number: </span><span class="info-span">{{ student.hostel_room.room_number }}</span></li>
+                            <li><span class="title-span">Room Type: </span><span class="info-span">{{ student.hostel_room.room_type }}</span></li>
+                            <li><span class="title-span">Cost per Bed: </span><span class="info-span">₹{{ student.hostel_room.cost_per_bed }}</span></li>
+                        </ul>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Issued Books -->
+                {% if issued_books %}
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h4>Currently Issued Books</h4>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Book ID</th>
+                                        <th>Book Name</th>
+                                        <th>Language</th>
+                                        <th>Type</th>
+                                        <th>Issue Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for issue in issued_books %}
+                                    <tr>
+                                        <td>{{ issue.book.book_id }}</td>
+                                        <td>{{ issue.book.book_name }}</td>
+                                        <td>{{ issue.book.get_language_display }}</td>
+                                        <td>{{ issue.book.get_type_display }}</td>
+                                        <td>{{ issue.issue_date|date:"F d, Y" }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2025 Learnora School Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-right">
+                    <p class="mb-0">Version 1.0</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+{% endblock %}

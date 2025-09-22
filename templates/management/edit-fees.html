@@ -1,0 +1,94 @@
+{% extends 'school/tbase.html' %}
+{% load static %}
+{% block body %}
+
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title">Edit Fees</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <!-- Fee ID (readonly) -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Fees ID</label>
+                                <input type="text" name="fee_id" class="form-control" value="{{ fee.fee_id }}" readonly>
+                            </div>
+                        </div>
+
+                        <!-- Fee Type -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Fees Type</label>
+                                <select name="fee_type" class="form-control">
+                                    {% for type in fee_types %}
+                                        <option value="{{ type }}" {% if fee.fee_type == type %}selected{% endif %}>
+                                            {{ type }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Class Name -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Class</label>
+                                <select name="class_name" class="form-control">
+                                    {% for num in class_numbers %}
+                                        <option value="{{ num }}" {% if fee.class_name == num %}selected{% endif %}>
+                                            {{ num }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Amount -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Amount</label>
+                                <input type="text" name="amount" class="form-control" value="{{ fee.amount }}">
+                            </div>
+                        </div>
+
+                        <!-- Start Date -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>Start Date</label>
+                                <input type="date" name="start_date" class="form-control" value="{{ fee.start_date|date:'Y-m-d' }}">
+                            </div>
+                        </div>
+
+                        <!-- End Date -->
+                        <div class="col-12 col-sm-6">
+                            <div class="form-group">
+                                <label>End Date</label>
+                                <input type="date" name="end_date" class="form-control" value="{{ fee.end_date|date:'Y-m-d' }}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <button type="submit" class="btn btn-primary">Update Fees</button>
+                        <a href="{% url 'fees' %}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

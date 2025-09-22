@@ -1,0 +1,87 @@
+{% extends 'school/tbase.html' %}
+{% load static %}
+{% block body %}
+
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title">Edit Holiday</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'holiday_list' %}">Holiday</a></li>
+                        <li class="breadcrumb-item active">Edit Holiday</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="row">
+                                <div class="col-12">
+                                    <h5 class="form-title"><span>Holiday Information</span></h5>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Holiday Id</label>
+                                        <input type="text" name="holiday_id" class="form-control" value="{{ holiday.holiday_id }}">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Holiday Name</label>
+                                        <input type="text" name="name" class="form-control" value="{{ holiday.name }}">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Type of Holiday</label>
+                                        <select class="form-control" name="holiday_type">
+                                            <option {% if holiday.holiday_type == '' %}selected{% endif %}>Select Holiday</option>
+                                            <option {% if holiday.holiday_type == 'Public Holiday' %}selected{% endif %}>Public Holiday</option>
+                                            <option {% if holiday.holiday_type == 'College Holiday' %}selected{% endif %}>College Holiday</option>
+                                            <option {% if holiday.holiday_type == 'Exam Holiday' %}selected{% endif %}>Exam Holiday</option>
+                                            <option {% if holiday.holiday_type == 'Others' %}selected{% endif %}>Others</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>Start Date</label>
+                                        <input type="date" name="start_date" class="form-control" value="{{ holiday.start_date|date:'Y-m-d' }}">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <div class="form-group">
+                                        <label>End Date</label>
+                                        <input type="date" name="end_date" class="form-control" value="{{ holiday.end_date|date:'Y-m-d' }}">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 mt-3">
+                                    <button type="submit" class="btn btn-primary">Update Holiday</button>
+                                    <a href="{% url 'holiday_list' %}" class="btn btn-secondary">Cancel</a>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

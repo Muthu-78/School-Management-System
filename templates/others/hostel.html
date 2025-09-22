@@ -1,0 +1,138 @@
+{% extends 'school/tbase.html' %}
+{% load static %}
+{% block body %}
+<div class="page-wrapper">
+    <div class="content container-fluid">
+
+        <div class="page-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h3 class="page-title">Hostel</h3>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'teacher_dashboard'%}">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Hostel</li>
+                    </ul>
+                </div>
+                <div class="col-auto text-right float-right ml-auto">
+                    <a href="#" onclick="downloadCSV()" class="btn btn-outline-primary mr-2"><i
+                            class="fas fa-download"></i> Download</a>
+                    <a href="{% url 'add-room' %}" class="btn btn-primary"><i class="fas fa-plus"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card card-table">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-center mb-0 datatable">
+                                <thead>
+                                    <tr>
+                                        <th>Block</th>
+                                        <th>Room No</th>
+                                        <th>Room Type</th>
+                                        <th>No of Beds</th>
+                                        <th>Cost per Bed</th>
+                                        <th>Availability</th>
+                                        <th class="text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for rooms in rooms_list %}
+                                    <tr>
+                                        <td>{{rooms.block}}</td>
+                                        <td>{{rooms.room_number}}</td>
+                                        <td>{{rooms.room_type}}</td>
+                                        <td>{{rooms.no_of_beds}}</td>
+                                        <td>{{rooms.cost_per_bed}}</td>
+
+                                        <td>
+                                            {% if rooms.availability == "Available" %}
+                                            <span class="badge badge-success">{{ rooms.availability }}</span>
+                                            {% elif rooms.availability == "Not_Available" %}
+                                            <span class="badge badge-danger">{{ rooms.availability }}</span>
+                                            {% else %}
+                                            <span class="badge"
+                                                style="background-color: rgb(225, 225, 89); color: black;">Full</span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td class="text-right">
+                                            <div class="actions">
+                                                <a href="{% url 'edit-room' rooms.id %}"
+                                                    class="btn btn-sm bg-success-light mr-2">
+                                                    <i class="fas fa-pen"></i>
+                                                </a>
+                                                <form action="{% url 'delete_room' rooms.id %}" method="POST"
+                                                    style="display:inline;">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="btn btn-sm bg-danger-light"
+                                                        onclick="return confirm('Are you sure you want to delete this room details?');">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2025 Learnora School Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-right">
+                    <p class="mb-0">Version 1.0</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+
+</div>
+
+
+
+
+<script>
+    function downloadCSV() {
+        let table = document.querySelector("table");
+        let rows = table.querySelectorAll("tr");
+        let csv = [];
+
+        rows.forEach(row => {
+            let cols = row.querySelectorAll("td, th");
+            let rowData = [];
+            cols.forEach(col => rowData.push(col.innerText.trim()));
+            csv.push(rowData.join(","));
+        });
+
+        let csvContent = "data:text/csv;charset=utf-8," + csv.join("\n");
+        let link = document.createElement("a");
+        link.setAttribute("href", encodeURI(csvContent));
+        link.setAttribute("download", "hostel.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+</body>
+
+<!-- Mirrored from preschool.dreamguystech.com/html-template/sports.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 28 Oct 2021 11:11:59 GMT -->
+
+</html>
+
+{% endblock %}
